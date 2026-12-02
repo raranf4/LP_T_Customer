@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review CV | JobConnect</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --navy: #101d38;
+    --muted: #64748b;
+    --light: #f5f8ff;
+    --border: #e2e8f0;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* BUTTON */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+/* HERO */
+.hero {
+    padding: 90px 0;
+    background: linear-gradient(120deg, #eff6ff, #ffffff 65%);
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 540px;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* CV PREVIEW */
+.preview-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(37,99,235,.12);
+    border: 1px solid #e8eef9;
+    transform: rotate(2deg);
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.preview-title {
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.preview-label {
+    color: #16a34a;
+    background: #dcfce7;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.cv-profile {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #dbeafe;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 19px;
+}
+
+.cv-profile strong {
+    display: block;
+    font-size: 14px;
+}
+
+.cv-profile small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.cv-section {
+    margin-top: 20px;
+}
+
+.cv-section h4 {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.line {
+    height: 7px;
+    border-radius: 10px;
+    background: #e9eff8;
+    margin: 8px 0;
+}
+
+.line.short { width: 55%; }
+.line.medium { width: 75%; }
+.line.long { width: 100%; }
+
+.review-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #eff6ff;
+    border-radius: 10px;
+    color: #1e40af;
+    font-size: 12px;
+}
+
+/* GENERAL SECTION */
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 36px);
+    letter-spacing: -1px;
+    margin-bottom: 13px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* BENEFITS */
+.problem {
+    background: white;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    background: white;
+    transition: .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(15,23,42,.06);
+}
+
+.feature-number {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* OFFER */
+.offer {
+    background: var(--light);
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.offer-copy h2 {
+    font-size: 35px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.offer-copy p {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.offer-list {
+    list-style: none;
+    display: grid;
+    gap: 15px;
+}
+
+.offer-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.check {
+    color: #16a34a;
+    font-weight: 800;
+}
+
+.offer-card {
+    background: white;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 15px 45px rgba(37,99,235,.08);
+}
+
+.offer-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.offer-card .description {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.price {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 12px 0 5px;
+    letter-spacing: -1px;
+}
+
+.price-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.offer-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.offer-item strong {
+    color: var(--primary);
+}
+
+.offer-card .btn {
+    width: 100%;
+    margin-top: 24px;
+}
+
+/* STEPS */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step {
+    text-align: center;
+    padding: 20px 12px;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: 800;
+}
+
+.step h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.step p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* FORM */
+.form-section {
+    background: #f8fafc;
+}
+
+.form-wrapper {
+    max-width: 760px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: 0 12px 40px rgba(15,23,42,.04);
+}
+
+.form-wrapper h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.form-intro {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    color: var(--navy);
+    background: white;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.file-info {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.form-submit {
+    width: 100%;
+    margin-top: 23px;
+}
+
+.form-message {
+    display: none;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.form-message.error {
+    display: block;
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.form-message.success {
+    display: block;
+    color: #166534;
+    background: #dcfce7;
+}
+
+.payment-note {
+    margin-top: 18px;
+    padding: 15px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    color: #1e40af;
+    font-size: 12px;
+}
+
+/* FAQ */
+.faq-list {
+    max-width: 760px;
+    margin: auto;
+}
+
+details {
+    border-bottom: 1px solid var(--border);
+    padding: 19px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+details p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* CTA */
+.cta {
+    padding: 65px 0;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 800px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero-grid,
+    .offer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .preview-card {
+        max-width: 480px;
+        margin: auto;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .feature-grid,
+    .steps,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-wrapper {
+        padding: 23px 18px;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .offer-copy h2 {
+        font-size: 29px;
+    }
+
+    .price {
+        font-size: 31px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#" class="logo">Job<span>Connect</span></a>
+
+        <nav class="nav-links">
+            <a href="#manfaat">Manfaat</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#cara-kerja">Cara Kerja</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <a href="#form-review" class="btn">Review CV</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-grid">
+
+            <div>
+                <span class="tag">LAYANAN KHUSUS PENCARI KERJA</span>
+
+                <h1>
+                    Sudah Punya CV?
+                    Yuk, Buat Lebih
+                    <span>Siap untuk Melamar!</span>
+                </h1>
+
+                <p>
+                    CV merupakan salah satu hal penting dalam proses melamar pekerjaan.
+                    Dapatkan pemeriksaan dan evaluasi CV untuk mengetahui bagian yang
+                    perlu diperbaiki agar informasi diri dan kemampuanmu tersampaikan
+                    dengan lebih jelas.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#form-review" class="btn">Ajukan Review CV</a>
+                    <a href="#layanan" class="btn btn-outline">Pelajari Layanan</a>
+                </div>
+
+                <div class="hero-note">
+                    Layanan Review dan Evaluasi CV dari JobConnect.
+                </div>
+            </div>
+
+            <div class="preview-card">
+                <div class="preview-top">
+                    <div class="preview-title">CV Evaluation</div>
+                    <span class="preview-label">CV REVIEW</span>
+                </div>
+
+                <div class="cv-profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Nama Kandidat</strong>
+                        <small>Fresh Graduate</small>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <h4>PROFIL SINGKAT</h4>
+                    <div class="line long"></div>
+                    <div class="line medium"></div>
+                </div>
+
+                <div class="cv-section">
+                    <h4>PENDIDIKAN</h4>
+                    <div class="line long"></div>
+                    <div class="line short"></div>
+                </div>
+
+                <div class="cv-section">
+                    <h4>PENGALAMAN DAN KETERAMPILAN</h4>
+                    <div class="line long"></div>
+                    <div class="line medium"></div>
+                    <div class="line short"></div>
+                </div>
+
+                <div class="review-box">
+                    Evaluasi CV membantu menemukan bagian yang dapat disempurnakan sebelum melamar pekerjaan.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MANFAAT -->
+    <section class="problem" id="manfaat">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Kenapa CV Perlu Dievaluasi?</h2>
+                <p>
+                    CV yang tersusun dengan baik membantu perusahaan memahami
+                    latar belakang, pengalaman, dan kemampuan pelamar.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-number">01</div>
+                    <h3>Struktur Lebih Jelas</h3>
+                    <p>
+                        Mengetahui apakah susunan informasi dalam CV sudah
+                        teratur dan mudah dipahami.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">02</div>
+                    <h3>Informasi Lebih Relevan</h3>
+                    <p>
+                        Mengevaluasi informasi pendidikan, pengalaman,
+                        dan keterampilan yang dicantumkan.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-number">03</div>
+                    <h3>Siap Melamar Kerja</h3>
+                    <p>
+                        Mendapatkan masukan untuk menyempurnakan CV
+                        sebelum digunakan melamar pekerjaan.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section class="offer" id="layanan">
+        <div class="container offer-grid">
+
+            <div class="offer-copy">
+                <span class="tag">TRIPWIRE CUSTOMER</span>
+
+                <h2>Paket Review dan Evaluasi CV</h2>
+
+                <p>
+                    Layanan untuk membantu pencari kerja mengevaluasi CV melalui
+                    pemeriksaan struktur, kelengkapan informasi, dan penyajian
+                    pengalaman maupun keterampilan.
+                </p>
+
+                <ul class="offer-list">
+                    <li><span class="check">✓</span> Pemeriksaan struktur dan susunan CV</li>
+                    <li><span class="check">✓</span> Evaluasi informasi diri dan pendidikan</li>
+                    <li><span class="check">✓</span> Pemeriksaan pengalaman dan keterampilan</li>
+                    <li><span class="check">✓</span> Saran perbaikan dan penyempurnaan CV</li>
+                </ul>
+            </div>
+
+            <div class="offer-card">
+                <h3>Review dan Evaluasi CV</h3>
+
+                <p class="description">
+                    Ajukan CV untuk mendapatkan pemeriksaan dan masukan perbaikan.
+                </p>
+
+                <div class="price">Rp25.000</div>
+                <p class="price-note">Biaya satu kali pengajuan review CV.</p>
+
+                <div class="offer-item">
+                    <span>Evaluasi struktur CV</span>
+                    <strong>Termasuk</strong>
+                </div>
+
+                <div class="offer-item">
+                    <span>Pemeriksaan informasi</span>
+                    <strong>Termasuk</strong>
+                </div>
+
+                <div class="offer-item">
+                    <span>Saran perbaikan</span>
+                    <strong>Termasuk</strong>
+                </div>
+
+                <a href="#form-review" class="btn">Pesan Layanan Sekarang</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="cara-kerja">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Bagaimana Cara Menggunakan Layanan?</h2>
+                <p>
+                    Proses pengajuan dibuat sederhana agar kamu dapat
+                    mengirimkan CV dengan mudah.
+                </p>
+            </div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Isi Formulir</h3>
+                    <p>Lengkapi informasi diri dan kontak yang dapat dihubungi.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Unggah CV</h3>
+                    <p>Pilih file CV yang ingin diperiksa dalam format PDF.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Konfirmasi Pesanan</h3>
+                    <p>Kirim detail permintaan melalui WhatsApp dan konfirmasi pembayaran.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Terima Masukan</h3>
+                    <p>Terima hasil evaluasi dan saran perbaikan CV melalui kontak yang diberikan.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM REVIEW -->
+    <section class="form-section" id="form-review">
+        <div class="container">
+
+            <div class="form-wrapper">
+                <h2>Ajukan Review CV</h2>
+
+                <p class="form-intro">
+                    Isi formulir berikut dengan data yang benar untuk
+                    mengajukan layanan Review dan Evaluasi CV JobConnect.
+                </p>
+
+                <form id="reviewForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap *</label>
+                            <input
+                                type="text"
+                                id="nama"
+                                name="nama"
+                                placeholder="Masukkan nama lengkap"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Alamat Email *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="nama@email.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telepon">Nomor WhatsApp *</label>
+                            <input
+                                type="tel"
+                                id="telepon"
+                                name="telepon"
+                                placeholder="Contoh: 08xxxxxxxxxx"
+                                pattern="[0-9+\-\s]{9,16}"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Status Saat Ini *</label>
+                            <select id="status" name="status" required>
+                                <option value="">Pilih status</option>
+                                <option>Fresh Graduate</option>
+                                <option>Siswa SMK</option>
+                                <option>Mahasiswa</option>
+                                <option>Pencari Kerja</option>
+                                <option>Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="tujuan">Posisi Pekerjaan yang Dituju</label>
+                            <input
+                                type="text"
+                                id="tujuan"
+                                name="tujuan"
+                                placeholder="Contoh: Web Developer"
+                            >
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="cv">Unggah File CV (PDF) *</label>
+                            <input
+                                type="file"
+                                id="cv"
+                                name="cv"
+                                accept=".pdf,application/pdf"
+                                required
+                            >
+                            <span class="file-info">
+                                Format PDF, ukuran maksimal 5 MB.
+                            </span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="catatan">Catatan Tambahan</label>
+                            <textarea
+                                id="catatan"
+                                name="catatan"
+                                placeholder="Tuliskan hal yang ingin dievaluasi dari CV kamu..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="payment-note">
+                        <strong>Biaya layanan: Rp25.000</strong><br>
+                        Setelah mengirim permintaan, admin akan memberikan
+                        informasi pembayaran dan petunjuk pengiriman CV melalui WhatsApp.
+                    </div>
+
+                    <button type="submit" class="btn form-submit">
+                        Kirim Permintaan Review CV
+                    </button>
+
+                    <div id="formMessage" class="form-message" role="status"></div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Pertanyaan yang Sering Diajukan</h2>
+                <p>
+                    Informasi seputar layanan Review dan Evaluasi CV JobConnect.
+                </p>
+            </div>
+
+            <div class="faq-list">
+
+                <details>
+                    <summary>Siapa yang dapat menggunakan layanan ini?</summary>
+                    <p>
+                        Layanan ini ditujukan untuk fresh graduate, siswa SMK,
+                        mahasiswa, dan masyarakat umum yang sedang mempersiapkan
+                        diri untuk melamar pekerjaan.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Berapa biaya layanan Review CV?</summary>
+                    <p>
+                        Biaya layanan Review dan Evaluasi CV adalah Rp25.000
+                        untuk satu kali pengajuan.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Format CV apa yang dapat dikirimkan?</summary>
+                    <p>
+                        File CV harus menggunakan format PDF dengan ukuran
+                        maksimal 5 MB.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Apa yang diperiksa dalam CV?</summary>
+                    <p>
+                        Pemeriksaan mencakup struktur, kelengkapan informasi,
+                        pendidikan, pengalaman, keterampilan, dan penyajian isi CV.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Apakah layanan ini menjamin diterima kerja?</summary>
+                    <p>
+                        Tidak. Evaluasi CV bertujuan memberikan masukan untuk
+                        memperbaiki CV, bukan menjamin penerimaan kerja.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Bagaimana cara mengirimkan CV?</summary>
+                    <p>
+                        Setelah formulir dikirim, WhatsApp akan terbuka dengan
+                        detail permintaan. Ikuti petunjuk admin untuk mengirimkan
+                        file CV dan menyelesaikan pembayaran.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Persiapkan CV Sebelum Melamar</h2>
+            <p>
+                Ajukan CV kamu dan dapatkan masukan untuk menyempurnakannya.
+            </p>
+            <a href="#form-review" class="btn">Mulai Review CV</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <strong>JobConnect</strong>
+        <p>Platform Informasi dan Pencarian Lowongan Kerja.</p>
+        <p>© 2026 JobConnect. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+/* GANTI DENGAN NOMOR WHATSAPP ADMIN JOBCONNECT */
+const NOMOR_WHATSAPP = "6281234567890";
+
+const reviewForm = document.getElementById("reviewForm");
+const formMessage = document.getElementById("formMessage");
+const cvInput = document.getElementById("cv");
+
+const MAX_SIZE = 5 * 1024 * 1024;
+
+/* VALIDASI FILE CV */
+cvInput.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const isPdf =
+        file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPdf) {
+        alert("File CV harus menggunakan format PDF.");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > MAX_SIZE) {
+        alert("Ukuran file CV maksimal 5 MB.");
+        this.value = "";
+        return;
+    }
+});
+
+/* KIRIM PERMINTAAN KE WHATSAPP */
+reviewForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!reviewForm.reportValidity()) return;
+
+    const nama = document.getElementById("nama").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const telepon = document.getElementById("telepon").value.trim();
+    const status = document.getElementById("status").value;
+    const tujuan = document.getElementById("tujuan").value.trim();
+    const catatan = document.getElementById("catatan").value.trim();
+    const file = cvInput.files[0];
+
+    if (!file) {
+        showMessage("Silakan unggah file CV terlebih dahulu.", "error");
+        return;
+    }
+
+    const isPdf =
+        file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPdf) {
+        showMessage("File CV harus menggunakan format PDF.", "error");
+        return;
+    }
+
+    if (file.size > MAX_SIZE) {
+        showMessage("Ukuran file CV maksimal 5 MB.", "error");
+        return;
+    }
+
+    if (
+        NOMOR_WHATSAPP === "6281321127945" ||
+        !/^62[0-9]{8,15}$/.test(NOMOR_WHATSAPP)
+    ) {
+        showMessage(
+            "Nomor WhatsApp admin belum diatur. Silakan ubah NOMOR_WHATSAPP pada kode JavaScript.",
+            "error"
+        );
+        return;
+    }
+
+    const ukuranFile = (file.size / 1024 / 1024).toFixed(2);
+
+    const pesan =
+`Halo Admin JobConnect, saya ingin mengajukan layanan Review dan Evaluasi CV.
+
+DATA PEMOHON
+Nama: ${nama}
+Email: ${email}
+Nomor WhatsApp: ${telepon}
+Status: ${status}
+Posisi yang dituju: ${tujuan || "-"}
+
+DETAIL LAYANAN
+Layanan: Paket Review dan Evaluasi CV
+Biaya: Rp25.000
+Nama file CV: ${file.name}
+Ukuran file: ${ukuranFile} MB
+Catatan: ${catatan || "-"}
+
+Saya akan melampirkan file CV PDF pada chat ini.
+Mohon informasi mengenai proses pembayaran dan tahapan selanjutnya.
+
+Terima kasih.`;
+
+    const url =
+        "https://wa.me/" +
+        NOMOR_WHATSAPP +
+        "?text=" +
+        encodeURIComponent(pesan);
+
+    showMessage(
+        "Permintaan siap dikirim. WhatsApp akan terbuka. Silakan lampirkan file CV PDF pada chat sebelum mengirim pesan.",
+        "success"
+    );
+
+    window.open(url, "_blank");
+});
+
+/* PESAN FORM */
+function showMessage(message, type) {
+    formMessage.className = "form-message " + type;
+    formMessage.textContent = message;
+
+    formMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+</script>
+
+</body>
+</html>
